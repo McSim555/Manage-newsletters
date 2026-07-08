@@ -4,12 +4,12 @@
 
 {% block content %}
 <div class="container mt-5">
-    <h2>Добавить новый товар</h2>
+    <h2>Добавить нового получателя</h2>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn btn-primary">Сохранить</button>
-        <a href="{% url 'catalog:product_list' %}" class="btn btn-secondary">Отмена</a>
+        <a href="{% url 'newsletters:recipient_list' %}" class="btn btn-secondary">Отмена</a>
     </form>
 </div>
 {% endblock %}

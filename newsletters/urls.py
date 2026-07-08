@@ -1,13 +1,15 @@
 from django.urls import path
 from newsletters.apps import NewslettersConfig
-from .views import ArticleListView, ArticleDetailView, ArticleCreateView, ArticleUpdateView, ArticleDeleteView
+from .views import RecipientListView, RecipientCreateView, RecipientDetailView, RecipientUpdateView, \
+    RecipientDeleteView, HomeView
 
 app_name = NewslettersConfig.name
 
 urlpatterns = [
-    path("articles/", ArticleListView.as_view(), name="article_list"),
-    path("article/create/", ArticleCreateView.as_view(), name="article_create"),
-    path("article/<int:pk>/", ArticleDetailView.as_view(), name="article_detail"),
-    path("article/<int:pk>/update/", ArticleUpdateView.as_view(), name="article_update"),
-    path('article/<int:pk>/delete/', ArticleDeleteView.as_view(), name='article_delete'),
+    path("", HomeView.as_view(), name="home"),
+    path("recipient/list/", RecipientListView.as_view(), name="recipient_list"),
+    path("recipient/create/", RecipientCreateView.as_view(), name="recipient_create"),
+    path("recipient/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"),
+    path("recipient/<int:pk>/update/", RecipientUpdateView.as_view(), name="recipient_update"),
+    path('recipient/<int:pk>/delete/', RecipientDeleteView.as_view(), name='recipient_delete'),
 ]
