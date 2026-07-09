@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Получатель рассылки{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-bottom: 70px;">
+    <h1>Информация о рассылке</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ mailing.message }}</h5>
+            <p><strong>ID:</strong> {{ mailing.id }}</p>
+            <p><strong>Получатели:</strong></p>
+            <ul>
+                {% for recipient in mailing.recipients.all %}
+                    <li>{{ recipient.full_name }} ({{ recipient.e_mail }})</li>
+                {% empty %}
+                    <li>Нет получателей</li>
+                {% endfor %}
+            </ul>
+            <p><strong>Старт:</strong> {{ mailing.start_datetime }}</p>
+            <p><strong>Окончание:</strong> {{ mailing.end_datetime }}</p>
+            <p><strong>Статус:</strong> {{ mailing.status }}</p>
+
+            <a href="{% url 'newsletters:mailing_list' %}" class="btn btn-secondary mt-3">Назад</a>
+            <a href="{% url 'newsletters:mailing_update' mailing.pk %}" class="btn btn-warning mt-3">Изменить</a>
+            <a href="{% url 'newsletters:mailing_delete' mailing.pk %}" class="btn btn-danger mt-3">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
