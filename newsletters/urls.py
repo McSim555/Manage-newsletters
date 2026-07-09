@@ -2,7 +2,8 @@ from django.urls import path
 from newsletters.apps import NewslettersConfig
 from .views import RecipientListView, RecipientCreateView, RecipientDetailView, RecipientUpdateView, \
     RecipientDeleteView, HomeView, MessageListView, MessageCreateView, MessageDetailView, MessageUpdateView, \
-    MessageDeleteView, MailingListView, MailingCreateView, MailingDetailView, MailingUpdateView, MailingDeleteView
+    MessageDeleteView, MailingListView, MailingCreateView, MailingDetailView, MailingUpdateView, MailingDeleteView, \
+    MailingSendView, MailingAttemptListView, MailingAttemptDeleteView
 
 app_name = NewslettersConfig.name
 
@@ -23,4 +24,7 @@ urlpatterns = [
     path("mailing/<int:pk>/", MailingDetailView.as_view(), name="mailing_detail"),
     path("mailing/<int:pk>/update/", MailingUpdateView.as_view(), name="mailing_update"),
     path('mailing/<int:pk>/delete/', MailingDeleteView.as_view(), name='mailing_delete'),
+    path('mailing/<int:pk>/send/', MailingSendView.as_view(), name='mailing_send'),
+    path("mailing_attempt/list/", MailingAttemptListView.as_view(), name="mailing_attempt_list"),
+    path('mailing_attempt/<int:pk>/delete/', MailingAttemptDeleteView.as_view(), name='mailing_attempt_delete'),
 ]

@@ -7,6 +7,7 @@
 <div class="container" style="margin-bottom: 70px;">
     <h1>Список рассылок</h1>
     <a href="{% url 'newsletters:mailing_create' %}" class="btn btn-success mb-3">Добавить рассылку</a>
+    <a href="{% url 'newsletters:mailing_attempt_list' %}" class="btn btn-success mb-3">Статус рассылок</a>
 
     {% if mailing_list %}
         <div class="table-responsive">
@@ -27,9 +28,22 @@
                             <td>{{ mailing.status }}</td>
                             <td>{{ mailing.start_datetime|date:"d-m-Y H:i" }}</td>
                             <td>{{ mailing.end_datetime|date:"d-m-Y H:i" }}</td>
-                            <td>
+                            <td style="white-space: nowrap;">
+
                                 <a href="{% url 'newsletters:mailing_detail' mailing.pk %}"
-                                   class="btn btn-primary btn-sm">Подробнее</a>
+                                class="btn btn-primary btn-sm">Подробнее</a>
+
+                                {% if mailing.status == 'Запущена' %}
+                                <form method="post" action="{% url 'newsletters:mailing_send' mailing.pk %}"
+                                    style="display: inline-block; margin-left: 5px;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success btn-sm">Запустить</button>
+                                </form>
+                                {% elif mailing.status == 'Создана'%}
+                                    <span class="badge bg-secondary">Ожидание</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Завершена</span>
+                                {% endif %}
                             </td>
                         </tr>
                     {% endfor %}

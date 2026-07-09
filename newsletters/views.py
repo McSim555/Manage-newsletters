@@ -48,6 +48,13 @@ class RecipientDeleteView(DeleteView):
 class HomeView(TemplateView):
     template_name = 'home.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['total_mailings'] = Mailing.objects.count()
+        context['active_mailings'] = Mailing.objects.filter(status='Запущена').count()
+        context['unique_recipients'] = Recipient.objects.count()
+        return context
+
 
 class MessageListView(ListView):
     model = Message
@@ -89,6 +96,12 @@ class MailingListView(ListView):
     template_name = 'mailing_list.html'
     context_object_name = 'mailing_list'
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+        for mailing in qs:
+            mailing.update_status(save=True)
+        return qs
+
 
 class MailingCreateView(CreateView):
     model = Mailing
@@ -99,8 +112,18 @@ class MailingCreateView(CreateView):
 
 class MailingDetailView(DetailView):
     model = Mailing
+    def get_queryset(self):
+        qs = super().get_queryset()
+        for mailing in qs:
+            mailing.update_status(save=True)
+        return qs
     template_name = 'mailing_detail.html'
     context_object_name = 'mailing'
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        obj.update_status(save=True)  # обновляем статус и сохраняем
+        return obj
 
 
 class MailingUpdateView(UpdateView):
@@ -109,7 +132,7 @@ class MailingUpdateView(UpdateView):
     template_name = 'mailing_form.html'
 
     def get_success_url(self):
-        return reverse('newsletters:mailing_detail', kwargs={'pk': self.object.pk})
+        return reverse('newsletters:mailing_attempt_list')
 
 
 class MailingDeleteView(DeleteView):
@@ -119,55 +142,59 @@ class MailingDeleteView(DeleteView):
     success_url = reverse_lazy('newsletters:mailing_list')
 
 
+def send_mailing(mailing):
+    """Отправляет письма всем получателям рассылки, создаёт записи попыток."""
+    recipients = mailing.recipients.all()
+    if not recipients:
+        return 0, 0
+
+    success_count = 0
+    fail_count = 0
+
+    for recipient in recipients:
+        try:
+            send_mail(
+                subject=mailing.message.subject,
+                message=mailing.message.text,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[recipient.e_mail],
+                fail_silently=False,
+            )
+            status = 'Успешно'
+            response = ''
+        except SMTPException as e:
+            status = 'Ошибка'
+            response = str(e)
+        except Exception as e:
+            status = 'Ошибка'
+            response = str(e)
+
+        MailingAttempt.objects.create(
+            mailing=mailing,
+            status=status,
+            server_response=response,
+        )
+
+        if status == 'Успешно':
+            success_count += 1
+        else:
+            fail_count += 1
+
+    return success_count, fail_count
+
 class MailingSendView(View):
     def post(self, request, pk):
         mailing = get_object_or_404(Mailing, pk=pk)
 
-        if mailing.status == 'completed':
+        if mailing.status == 'Завершена':
             messages.error(request, "Эта рассылка уже завершена.")
             return redirect('newsletters:mailing_detail', pk=pk)
 
-        if mailing.status != 'started':
-            mailing.status = 'started'
+        if mailing.status != 'Запущена':
+            mailing.status = 'Запущена'
             mailing.save(update_fields=['status'])
 
-        recipients = mailing.recipients.all()
-        if not recipients:
-            messages.warning(request, "У рассылки нет получателей.")
-            return redirect('newsletters:mailing_detail', pk=pk)
-
-        success_count = 0
-        fail_count = 0
-
-        for recipient in recipients:
-            try:
-                send_mail(
-                    subject=mailing.message.subject,
-                    message=mailing.message.text,
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[recipient.e_mail],
-                    fail_silently=False,  # чтобы исключения не подавлялись
-                )
-                status = 'success'
-                response = ''
-            except SMTPException as e:
-                status = 'failed'
-                response = str(e)
-            except Exception as e:
-                status = 'failed'
-                response = str(e)
-
-            MailingAttempt.objects.create(
-                mailing=mailing,
-                recipient=recipient,
-                status=status,
-                server_response=response,
-            )
-
-            if status == 'success':
-                success_count += 1
-            else:
-                fail_count += 1
+        success_count, fail_count = send_mailing(mailing)
 
         mailing.update_status(save=True)
 
@@ -175,7 +202,24 @@ class MailingSendView(View):
             request,
             f"Рассылка #{mailing.id} завершена. Успешно: {success_count}, неудачно: {fail_count}."
         )
-        return redirect('newsletters:mailing_detail', pk=pk)
+        return redirect('newsletters:mailing_attempt_list')
+
+
+class MailingAttemptListView(ListView):
+    model = MailingAttempt
+    template_name = 'mailing_attempt_list.html'
+    context_object_name = 'mailing_attempt_list'
+
+
+class MailingAttemptDeleteView(DeleteView):
+    model = MailingAttempt
+    template_name = 'mailing_attempt_confirm_delete.html'
+    context_object_name = 'mailing'
+    success_url = reverse_lazy('newsletters:mailing_attempt_list')
+
+
+
+
 
 
 

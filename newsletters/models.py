@@ -55,16 +55,16 @@ class Message(models.Model):
 
 
 class Mailing(models.Model):
-    STATUS_CHOICES = (
-        ('created', 'Создана'),
-        ('started', 'Запущена'),
-        ('completed', 'Завершена'),
-    )
+    # STATUS_CHOICES = (
+    #     ('created', 'Создана'),
+    #     ('started', 'Запущена'),
+    #     ('completed', 'Завершена'),
+    # )
 
     id = models.AutoField(primary_key=True, verbose_name="ID рассылки")
     start_datetime = models.DateTimeField(verbose_name="Начало рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS")
     end_datetime = models.DateTimeField(verbose_name="Окончание рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS")
-    status = models.CharField(verbose_name="Статус рассылки", max_length=20, choices=STATUS_CHOICES, default='Создана')
+    status = models.CharField(verbose_name="Статус рассылки", max_length=20, default='Создана')
     message = models.ForeignKey(Message, verbose_name="Сообщение", on_delete=models.CASCADE, related_name='mailings')
     recipients = models.ManyToManyField(Recipient, verbose_name="Получатели", related_name='mailings')
 
@@ -93,10 +93,6 @@ class Mailing(models.Model):
 
 
 class MailingAttempt(models.Model):
-    STATUS_CHOICES = (
-        ('success', 'Успешно'),
-        ('failed', 'Не успешно'),
-    )
     mailing = models.ForeignKey(
         'Mailing',
         on_delete=models.CASCADE,
@@ -105,7 +101,6 @@ class MailingAttempt(models.Model):
     )
     status = models.CharField(
         max_length=10,
-        choices=STATUS_CHOICES,
         verbose_name="Статус"
     )
     server_response = models.TextField(
@@ -124,4 +119,4 @@ class MailingAttempt(models.Model):
         ordering = ['-timestamp']
 
     def __str__(self):
-        return f"Попытка #{self.id} - {self.mailing} ({self.get_status_display()})"
+        return f"Попытка #{self.id} - {self.mailing} ({self.status})"
