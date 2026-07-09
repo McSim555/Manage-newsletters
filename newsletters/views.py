@@ -1,6 +1,6 @@
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView, TemplateView
-from .models import Recipient
+from .models import Recipient, Message
 
 
 class RecipientListView(ListView):
@@ -40,6 +40,41 @@ class RecipientDeleteView(DeleteView):
 
 class HomeView(TemplateView):
     template_name = 'home.html'
+
+
+class MessageListView(ListView):
+    model = Message
+    template_name = 'message_list.html'
+    context_object_name = 'message_list'
+
+
+class MessageCreateView(CreateView):
+    model = Message
+    fields = ['subject', 'text']
+    template_name = 'message_form.html'
+    success_url = reverse_lazy('newsletters:message_list')
+
+
+class MessageDetailView(DetailView):
+    model = Message
+    template_name = 'message_detail.html'
+    context_object_name = 'message'
+
+
+class MessageUpdateView(UpdateView):
+    model = Message
+    fields = ['subject', 'text']
+    template_name = 'message_form.html'
+
+    def get_success_url(self):
+        return reverse('newsletters:message_detail', kwargs={'pk': self.object.pk})
+
+
+class MessageDeleteView(DeleteView):
+    model = Message
+    template_name = 'message_confirm_delete.html'
+    context_object_name = 'message'
+    success_url = reverse_lazy('newsletters:message_list')
 
 
 
