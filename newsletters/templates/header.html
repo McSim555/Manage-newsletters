@@ -6,6 +6,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav w-100">
+                <!-- Основные пункты (видны всем) -->
                 <li class="nav-item active">
                     <a class="nav-link text-danger" href="{% url 'newsletters:home' %}">Главная</a>
                 </li>
@@ -19,7 +20,15 @@
                     <a class="nav-link text-success" href="{% url 'newsletters:mailing_list' %}">Рассылки</a>
                 </li>
 
+                {# Ссылка на список пользователей — только для менеджеров #}
+                {% if perms.users.can_block_user %}
+                    <li class="nav-item">
+                        <a class="nav-link text-info" href="{% url 'users:user_list' %}">Пользователи</a>
+                    </li>
+                {% endif %}
+
                 {% if user.is_authenticated %}
+                    {# Выйти — сразу после основных пунктов (без ms-auto) #}
                     <li class="nav-item">
                         <form action="{% url 'users:logout' %}" method="post" class="m-0 p-0 d-flex align-items-center">
                             {% csrf_token %}
@@ -28,11 +37,13 @@
                             </button>
                         </form>
                     </li>
+                    {# Моя статистика — прижимается к правому краю #}
                     <li class="nav-item ms-auto">
                         <a class="nav-link text-info" href="{% url 'newsletters:reporting' %}">Моя статистика</a>
                     </li>
                 {% else %}
-                    <li class="nav-item">
+                    {# Для неавторизованных пользователей #}
+                    <li class="nav-item ms-auto">
                         <a class="nav-link text-danger" href="{% url 'users:login' %}">Войти</a>
                     </li>
                     <li class="nav-item">

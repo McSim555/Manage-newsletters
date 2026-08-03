@@ -1,7 +1,10 @@
+from django.contrib import messages
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
-from django.views.generic import CreateView
+from django.views import View
+from django.views.generic import CreateView, ListView
 
 from config.settings import EMAIL_HOST_USER
 from users.forms import UserRegisterForm
@@ -37,3 +40,24 @@ def email_verification(request, token):
     user.save()
     return redirect(reverse("users:login"))
 
+class UserBlockView(PermissionRequiredMixin, View):
+    permission_required = 'users.can_block_user'
+    raise_exception = True
+
+    def post(self, request, pk):
+        user = get_object_or_404(User, pk=pk)
+        user.is_active = not user.is_active
+        user.save()
+        status = 'заблокирован' if not user.is_active else 'разблокирован'
+        messages.success(request, f'Пользователь {user.username} {status}.')
+        return redirect('users:user_list')
+
+class UserListView(PermissionRequiredMixin, ListView):
+    model = User
+    template_name = 'user_list.html'
+    context_object_name = 'user_list'
+    permission_required = 'users.can_block_user'
+    raise_exception = True
+
+    def get_queryset(self):
+        return super().get_queryset()

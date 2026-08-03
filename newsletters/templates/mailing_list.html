@@ -31,19 +31,29 @@
                             <td style="white-space: nowrap;">
 
                                 <a href="{% url 'newsletters:mailing_detail' mailing.pk %}"
-                                class="btn btn-primary btn-sm">Подробнее</a>
+                                   class="btn btn-primary btn-sm">Подробнее</a>
 
                                 {% if mailing.status == 'Запущена' %}
-                                <form method="post" action="{% url 'newsletters:mailing_send' mailing.pk %}"
-                                    style="display: inline-block; margin-left: 5px;">
-                                    {% csrf_token %}
-                                    <button type="submit" class="btn btn-success btn-sm">Запустить</button>
-                                </form>
-                                {% elif mailing.status == 'Создана'%}
+                                    <form method="post" action="{% url 'newsletters:mailing_send' mailing.pk %}"
+                                          style="display: inline-block; margin-left: 5px;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-success btn-sm">Запустить</button>
+                                    </form>
+                                {% elif mailing.status == 'Создана' %}
                                     <span class="badge bg-warning text-dark">Ожидание</span>
                                 {% else %}
                                     <span class="badge bg-secondary">Завершена</span>
                                 {% endif %}
+
+                                {# Кнопка завершения для менеджеров #}
+                                {% if perms.newsletters.can_complete_mailing and mailing.status != 'Завершена' %}
+                                    <form method="post" action="{% url 'newsletters:mailing_complete' mailing.pk %}"
+                                          style="display: inline-block; margin-left: 5px;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm">Завершить</button>
+                                    </form>
+                                {% endif %}
+
                             </td>
                         </tr>
                     {% endfor %}

@@ -20,8 +20,10 @@
             </div>
 
             <a href="{% url 'newsletters:recipient_list' %}" class="btn btn-secondary mt-3">Назад</a>
-            <a href="{% url 'newsletters:recipient_update' recipient.pk %}" class="btn btn-warning mt-3">Изменить</a>
-            <a href="{% url 'newsletters:recipient_delete' recipient.pk %}" class="btn btn-danger mt-3">Удалить</a>
+            {% if recipient.owner == user %}
+                <a href="{% url 'newsletters:recipient_update' recipient.pk %}" class="btn btn-warning mt-3">Изменить</a>
+                <a href="{% url 'newsletters:recipient_delete' recipient.pk %}" class="btn btn-danger mt-3">Удалить</a>
+            {% endif %}
         </div>
     </div>
 </div>

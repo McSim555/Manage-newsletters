@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
@@ -24,6 +23,14 @@ class Recipient(models.Model):
         blank=True,
         null=True,
     )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name="Владелец",
+        related_name='recipients',
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         verbose_name = "Получатель рассылки"
@@ -46,6 +53,14 @@ class Message(models.Model):
         max_length=500,
         blank=True,
         null=True,
+    )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name="Владелец",
+        related_name='messages',
+        null=True,
+        blank=True,
     )
 
     class Meta:
@@ -71,7 +86,7 @@ class Mailing(models.Model):
     message = models.ForeignKey(Message, verbose_name="Сообщение", on_delete=models.CASCADE, related_name='mailings')
     recipients = models.ManyToManyField(Recipient, verbose_name="Получатели", related_name='mailings')
     owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+        User,
         on_delete=models.CASCADE,
         verbose_name="Владелец",
         related_name='mailings',
@@ -83,6 +98,9 @@ class Mailing(models.Model):
         verbose_name = "Рассылка"
         verbose_name_plural = "Рассылки"
         ordering = ["status"]
+        permissions = [
+                ('can_complete_mailing', 'Может завершать рассылки'),
+            ]
 
     def __str__(self):
         return f"Рассылка #{self.id}"

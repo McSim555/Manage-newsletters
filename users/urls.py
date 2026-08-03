@@ -3,7 +3,7 @@ from django.urls import path, reverse_lazy
 from django.contrib.auth import views as auth_views
 
 from users.apps import UsersConfig
-from users.views import UserCreateView, email_verification
+from users.views import UserCreateView, email_verification, UserListView, UserBlockView
 
 app_name = UsersConfig.name
 
@@ -39,4 +39,6 @@ urlpatterns = [
              template_name='users/password_reset_complete.html'
          ),
          name='password_reset_complete'),
+    path('user/<int:pk>/block/', UserBlockView.as_view(), name='user_block'),
+    path("user/list/", UserListView.as_view(), name="user_list"),
 ]
