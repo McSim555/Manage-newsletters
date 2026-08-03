@@ -1,6 +1,8 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
+from users.models import User
 
 
 class Recipient(models.Model):
@@ -68,6 +70,14 @@ class Mailing(models.Model):
     status = models.CharField(verbose_name="Статус рассылки", max_length=20, default='Создана')
     message = models.ForeignKey(Message, verbose_name="Сообщение", on_delete=models.CASCADE, related_name='mailings')
     recipients = models.ManyToManyField(Recipient, verbose_name="Получатели", related_name='mailings')
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        verbose_name="Владелец",
+        related_name='mailings',
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         verbose_name = "Рассылка"
@@ -133,3 +143,7 @@ class MailingAttempt(models.Model):
 
     def __str__(self):
         return f"Попытка #{self.id} - {self.mailing} ({self.status})"
+
+
+
+

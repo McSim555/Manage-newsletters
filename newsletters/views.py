@@ -2,7 +2,9 @@ from smtplib import SMTPException
 
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
 from django.views import View
@@ -96,8 +98,14 @@ class MailingListView(ListView):
     template_name = 'mailing_list.html'
     context_object_name = 'mailing_list'
 
+    # def get_queryset(self):
+    #     qs = super().get_queryset()
+    #     for mailing in qs:
+    #         mailing.update_status(save=True)
+    #     return qs
+
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(owner=self.request.user)
         for mailing in qs:
             mailing.update_status(save=True)
         return qs
@@ -109,20 +117,37 @@ class MailingCreateView(CreateView):
     template_name = 'mailing_form.html'
     success_url = reverse_lazy('newsletters:mailing_list')
 
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
+
+
+# class MailingDetailView(DetailView):
+#     model = Mailing
+#     def get_queryset(self):
+#         qs = super().get_queryset()
+#         for mailing in qs:
+#             mailing.update_status(save=True)
+#         return qs
+#     template_name = 'mailing_detail.html'
+#     context_object_name = 'mailing'
+#
+#     def get_object(self, queryset=None):
+#         obj = super().get_object(queryset)
+#         obj.update_status(save=True)  # обновляем статус и сохраняем
+#         return obj
 
 class MailingDetailView(DetailView):
     model = Mailing
-    def get_queryset(self):
-        qs = super().get_queryset()
-        for mailing in qs:
-            mailing.update_status(save=True)
-        return qs
-    template_name = 'mailing_detail.html'
+    template_name = 'reporting.html'
     context_object_name = 'mailing'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(owner=self.request.user)
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)
-        obj.update_status(save=True)  # обновляем статус и сохраняем
+        obj.update_status(save=True)
         return obj
 
 
@@ -130,6 +155,9 @@ class MailingUpdateView(UpdateView):
     model = Mailing
     fields = ["start_datetime", "end_datetime", "message", "recipients"]
     template_name = 'mailing_form.html'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(owner=self.request.user)
 
     def get_success_url(self):
         return reverse('newsletters:mailing_attempt_list')
@@ -140,6 +168,9 @@ class MailingDeleteView(DeleteView):
     template_name = 'mailing_confirm_delete.html'
     context_object_name = 'mailing'
     success_url = reverse_lazy('newsletters:mailing_list')
+
+    def get_queryset(self):
+        return super().get_queryset().filter(owner=self.request.user)
 
 
 def send_mailing(mailing):
@@ -216,6 +247,36 @@ class MailingAttemptDeleteView(DeleteView):
     template_name = 'mailing_attempt_confirm_delete.html'
     context_object_name = 'mailing'
     success_url = reverse_lazy('newsletters:mailing_attempt_list')
+
+
+class DashboardView(LoginRequiredMixin, TemplateView):
+    template_name = 'reporting.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        user_mailings = Mailing.objects.filter(owner=user)
+
+        stats = MailingAttempt.objects.filter(
+            mailing__in=user_mailings
+        ).aggregate(
+            total_success=Count('id', filter=Q(status='Успешно')),
+            total_fail=Count('id', filter=Q(status='Ошибка')),
+        )
+
+        context.update({
+            'total_success': stats.get('total_success', 0),
+            'total_fail': stats.get('total_fail', 0),
+            'total_attempts': stats.get('total_success', 0) + stats.get('total_fail', 0),
+            'mailings_count': user_mailings.count(),
+            'active_mailings': user_mailings.filter(status='Запущена').count(),
+            'unique_recipients': Recipient.objects.filter(
+                mailings__in=user_mailings
+            ).distinct().count(),
+        })
+        return context
+
+
 
 
 

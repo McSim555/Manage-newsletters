@@ -3,7 +3,7 @@ from newsletters.apps import NewslettersConfig
 from .views import RecipientListView, RecipientCreateView, RecipientDetailView, RecipientUpdateView, \
     RecipientDeleteView, HomeView, MessageListView, MessageCreateView, MessageDetailView, MessageUpdateView, \
     MessageDeleteView, MailingListView, MailingCreateView, MailingDetailView, MailingUpdateView, MailingDeleteView, \
-    MailingSendView, MailingAttemptListView, MailingAttemptDeleteView
+    MailingSendView, MailingAttemptListView, MailingAttemptDeleteView, DashboardView
 
 app_name = NewslettersConfig.name
 
@@ -27,4 +27,5 @@ urlpatterns = [
     path('mailing/<int:pk>/send/', MailingSendView.as_view(), name='mailing_send'),
     path("mailing_attempt/list/", MailingAttemptListView.as_view(), name="mailing_attempt_list"),
     path('mailing_attempt/<int:pk>/delete/', MailingAttemptDeleteView.as_view(), name='mailing_attempt_delete'),
+    path('dashboard/', DashboardView.as_view(), name='reporting'),
 ]
