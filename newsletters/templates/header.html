@@ -18,12 +18,26 @@
                 <li class="nav-item">
                     <a class="nav-link text-success" href="{% url 'newsletters:mailing_list'  %}">Рассылки</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Регистрация</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Вход</a>
-                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <form action="{% url 'users:logout' %}" method="post" class="m-0 p-0 d-flex align-items-center">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link text-danger" style="border: none; background: none; padding: 0.5rem 1rem; margin: 0; cursor: pointer; vertical-align: middle;">
+                                Выйти
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{% url 'users:login' %}">Войти</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="{% url 'users:password_reset' %}">Забыли пароль?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{% url 'users:register' %}">Регистрация</a>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </nav>

@@ -83,6 +83,18 @@ files = [
 cli = ["click (>=5.0)"]
 
 [[package]]
+name = "shell"
+version = "1.0.1"
+description = "A better way to run shell commands in Python."
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "shell-1.0.1-py2.py3-none-any.whl", hash = "sha256:64e3347d1dd2c8f3c3f3df5e6ebe9084d768ae20985aef6793854b9f47d4045a"},
+    {file = "shell-1.0.1.tar.gz", hash = "sha256:6fbaa88f85de228ddecef33cb1e9037f4959f6f76942b01769e4139a038f6513"},
+]
+
+[[package]]
 name = "sqlparse"
 version = "0.5.5"
 description = "A non-validating SQL parser."
@@ -114,4 +126,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "cbe107f192cdabcc4a746a3bb1d3b1e129420067fa779e5cefc0bd456575a881"
+content-hash = "784ef6accb7b96f11af3809eae266550211ae848efd9e31e0f0ba10051c56a63"
