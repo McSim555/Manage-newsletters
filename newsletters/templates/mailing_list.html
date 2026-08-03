@@ -40,7 +40,7 @@
                                     <button type="submit" class="btn btn-success btn-sm">Запустить</button>
                                 </form>
                                 {% elif mailing.status == 'Создана'%}
-                                    <span class="badge bg-secondary">Ожидание</span>
+                                    <span class="badge bg-warning text-dark">Ожидание</span>
                                 {% else %}
                                     <span class="badge bg-secondary">Завершена</span>
                                 {% endif %}

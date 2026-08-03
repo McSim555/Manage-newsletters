@@ -30,7 +30,7 @@
                     <form method="post" action="{% url 'newsletters:mailing_send' mailing.pk %}"
                           style="display: inline-block;">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-success">Запустить</button>
+                        <button type="submit" class="btn btn-success">Запустить сразу</button>
                     </form>
                 {% endif %}
             </div>
