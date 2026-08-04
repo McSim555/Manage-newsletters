@@ -1,0 +1,101 @@
+[
+{
+  "model": "users.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$8XikV9BQJKlzxuONRzR2Y3$skm634BYyt0sWgmNdrNYAQrEr7dFIFvGFfzWXmtEy2c=",
+    "last_login": "2026-08-04T10:55:12.504Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:39:34Z",
+    "username": "test1",
+    "email": "mcsim99999@mail.ru",
+    "token": "c679dcf41dfacf02ff1e10e6337fbb42",
+    "groups": [
+      1
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$SxrRUupm1piccZi1aye1zZ$2e3i0+zEWNgJDoboEviRP5D0vLqmeKLZ53KHZtaAl8g=",
+    "last_login": "2026-08-04T11:14:12.452Z",
+    "is_superuser": true,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-03T11:48:40Z",
+    "username": "admin",
+    "email": "mcsim99999@yandex.ru",
+    "token": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$zJufBCXDAtSznVPFffzdZC$5Oq3OJJockAjuvtHnbkMTtWifROLZLx3BV6vIBqtvMY=",
+    "last_login": "2026-08-03T12:15:56.819Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-08-03T12:05:59.719Z",
+    "username": "testuser",
+    "email": "test@example.com",
+    "token": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$qY8AhlqHOqorhdB4trIpr4$yy0tD7o1ml+9XBuTuHNXFQ+EYOTiRL9hpKizZ4uVz9o=",
+    "last_login": "2026-08-04T10:54:40.416Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-03T12:08:24Z",
+    "username": "manager",
+    "email": "test2@test.ru",
+    "token": null,
+    "groups": [
+      1
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$UK856j5C6PWvcy8gOu05Og$4itRUVax67lIpuindQ/rc+Rk7XoMYZrR/6ksZmjNbWI=",
+    "last_login": "2026-08-04T11:20:45.944Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-03T12:09:46Z",
+    "username": "owner",
+    "email": "test3@test.ru",
+    "token": null,
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

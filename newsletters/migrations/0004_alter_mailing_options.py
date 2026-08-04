@@ -6,12 +6,17 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('newsletters', '0003_message_owner_recipient_owner'),
+        ("newsletters", "0003_message_owner_recipient_owner"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='mailing',
-            options={'ordering': ['status'], 'permissions': [('can_complete_mailing', 'Может завершать рассылки')], 'verbose_name': 'Рассылка', 'verbose_name_plural': 'Рассылки'},
+            name="mailing",
+            options={
+                "ordering": ["status"],
+                "permissions": [("can_complete_mailing", "Может завершать рассылки")],
+                "verbose_name": "Рассылка",
+                "verbose_name_plural": "Рассылки",
+            },
         ),
     ]

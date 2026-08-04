@@ -11,6 +11,8 @@ from users.forms import UserRegisterForm
 from users.models import User
 import secrets
 
+from users.services import get_user_list_from_cache
+
 
 class UserCreateView(CreateView):
     model = User
@@ -40,24 +42,27 @@ def email_verification(request, token):
     user.save()
     return redirect(reverse("users:login"))
 
+
 class UserBlockView(PermissionRequiredMixin, View):
-    permission_required = 'users.can_block_user'
+    permission_required = "users.can_block_user"
     raise_exception = True
 
     def post(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         user.is_active = not user.is_active
         user.save()
-        status = 'заблокирован' if not user.is_active else 'разблокирован'
-        messages.success(request, f'Пользователь {user.username} {status}.')
-        return redirect('users:user_list')
+        status = "заблокирован" if not user.is_active else "разблокирован"
+        messages.success(request, f"Пользователь {user.username} {status}.")
+        return redirect("users:user_list")
+
 
 class UserListView(PermissionRequiredMixin, ListView):
     model = User
-    template_name = 'user_list.html'
-    context_object_name = 'user_list'
-    permission_required = 'users.can_block_user'
+    template_name = "user_list.html"
+    context_object_name = "user_list"
+    permission_required = "users.can_block_user"
     raise_exception = True
 
     def get_queryset(self):
-        return super().get_queryset()
+        qs = get_user_list_from_cache()
+        return qs.filter

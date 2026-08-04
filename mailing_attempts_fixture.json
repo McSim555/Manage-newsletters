@@ -1,0 +1,82 @@
+[
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 6,
+  "fields": {
+    "mailing": 9,
+    "status": "Ошибка",
+    "server_response": "(535, b'5.7.8 Error: authentication failed: Invalid user or password! 1785840492-9mh0qg1fBqM0')",
+    "timestamp": "2026-08-04T10:48:12.409Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 7,
+  "fields": {
+    "mailing": 8,
+    "status": "Ошибка",
+    "server_response": "(535, b'5.7.8 Error: authentication failed: Invalid user or password! 1785840526-emh1iv1d4W20')",
+    "timestamp": "2026-08-04T10:48:46.750Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 8,
+  "fields": {
+    "mailing": 9,
+    "status": "Успешно",
+    "server_response": "",
+    "timestamp": "2026-08-04T10:49:36.270Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 9,
+  "fields": {
+    "mailing": 6,
+    "status": "Успешно",
+    "server_response": "",
+    "timestamp": "2026-08-04T10:52:04.722Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 10,
+  "fields": {
+    "mailing": 11,
+    "status": "Ошибка",
+    "server_response": "(535, b'5.7.8 Error: authentication failed: Invalid user or password! 1785841070-kvhOVE5e8eA0')",
+    "timestamp": "2026-08-04T10:57:51.079Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 11,
+  "fields": {
+    "mailing": 7,
+    "status": "Ошибка",
+    "server_response": "(535, b'5.7.8 Error: authentication failed: Invalid user or password! 1785841090-5wha7H1d5iE0')",
+    "timestamp": "2026-08-04T10:58:10.678Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 12,
+  "fields": {
+    "mailing": 11,
+    "status": "Ошибка",
+    "server_response": "(535, b'5.7.8 Error: authentication failed: Invalid user or password! 1785841113-QwhcXB5fFqM0')",
+    "timestamp": "2026-08-04T10:58:33.570Z"
+  }
+},
+{
+  "model": "newsletters.mailingattempt",
+  "pk": 13,
+  "fields": {
+    "mailing": 11,
+    "status": "Успешно",
+    "server_response": "",
+    "timestamp": "2026-08-04T10:59:01.868Z"
+  }
+}
+]

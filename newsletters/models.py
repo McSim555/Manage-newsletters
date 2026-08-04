@@ -27,7 +27,7 @@ class Recipient(models.Model):
         User,
         on_delete=models.CASCADE,
         verbose_name="Владелец",
-        related_name='recipients',
+        related_name="recipients",
         null=True,
         blank=True,
     )
@@ -58,7 +58,7 @@ class Message(models.Model):
         User,
         on_delete=models.CASCADE,
         verbose_name="Владелец",
-        related_name='messages',
+        related_name="messages",
         null=True,
         blank=True,
     )
@@ -80,16 +80,29 @@ class Mailing(models.Model):
     # )
 
     id = models.AutoField(primary_key=True, verbose_name="ID рассылки")
-    start_datetime = models.DateTimeField(verbose_name="Начало рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS")
-    end_datetime = models.DateTimeField(verbose_name="Окончание рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS")
-    status = models.CharField(verbose_name="Статус рассылки", max_length=20, default='Создана')
-    message = models.ForeignKey(Message, verbose_name="Сообщение", on_delete=models.CASCADE, related_name='mailings')
-    recipients = models.ManyToManyField(Recipient, verbose_name="Получатели", related_name='mailings')
+    start_datetime = models.DateTimeField(
+        verbose_name="Начало рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS"
+    )
+    end_datetime = models.DateTimeField(
+        verbose_name="Окончание рассылки", help_text="Формат YYYY-MM-DD HH:MM:SS"
+    )
+    status = models.CharField(
+        verbose_name="Статус рассылки", max_length=20, default="Создана"
+    )
+    message = models.ForeignKey(
+        Message,
+        verbose_name="Сообщение",
+        on_delete=models.CASCADE,
+        related_name="mailings",
+    )
+    recipients = models.ManyToManyField(
+        Recipient, verbose_name="Получатели", related_name="mailings"
+    )
     owner = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
         verbose_name="Владелец",
-        related_name='mailings',
+        related_name="mailings",
         null=True,
         blank=True,
     )
@@ -99,8 +112,8 @@ class Mailing(models.Model):
         verbose_name_plural = "Рассылки"
         ordering = ["status"]
         permissions = [
-                ('can_complete_mailing', 'Может завершать рассылки'),
-            ]
+            ("can_complete_mailing", "Может завершать рассылки"),
+        ]
 
     def __str__(self):
         return f"Рассылка #{self.id}"
@@ -108,60 +121,53 @@ class Mailing(models.Model):
     def clean(self):
         now = timezone.now()
         if self.start_datetime and self.start_datetime < now:
-            raise ValidationError({
-                'start_datetime': 'Начало рассылки не может быть в прошлом.'
-            })
-        if self.start_datetime and self.end_datetime and self.start_datetime >= self.end_datetime:
-            raise ValidationError({
-                'end_datetime': 'Начало рассылки должно быть раньше окончания.'
-            })
-
+            raise ValidationError(
+                {"start_datetime": "Начало рассылки не может быть в прошлом."}
+            )
+        if (
+            self.start_datetime
+            and self.end_datetime
+            and self.start_datetime >= self.end_datetime
+        ):
+            raise ValidationError(
+                {"end_datetime": "Начало рассылки должно быть раньше окончания."}
+            )
 
     def update_status(self, save=True):
         now = timezone.now()
-        if self.status == 'Завершена':
+        if self.status == "Завершена":
             return
         if now < self.start_datetime:
-            new_status = 'Создана'
+            new_status = "Создана"
         elif self.start_datetime <= now <= self.end_datetime:
-            new_status = 'Запущена'
+            new_status = "Запущена"
         else:
-            new_status = 'Завершена'
+            new_status = "Завершена"
         if self.status != new_status:
             self.status = new_status
             if save:
-                self.save(update_fields=['status'])
+                self.save(update_fields=["status"])
 
 
 class MailingAttempt(models.Model):
     mailing = models.ForeignKey(
-        'Mailing',
+        "Mailing",
         on_delete=models.CASCADE,
-        related_name='attempts',
-        verbose_name="Рассылка"
+        related_name="attempts",
+        verbose_name="Рассылка",
     )
-    status = models.CharField(
-        max_length=10,
-        verbose_name="Статус"
-    )
+    status = models.CharField(max_length=10, verbose_name="Статус")
     server_response = models.TextField(
-        blank=True,
-        null=True,
-        verbose_name="Ответ почтового сервера"
+        blank=True, null=True, verbose_name="Ответ почтового сервера"
     )
     timestamp = models.DateTimeField(
-        default=timezone.now,
-        verbose_name="Дата и время попытки"
+        default=timezone.now, verbose_name="Дата и время попытки"
     )
 
     class Meta:
         verbose_name = "Попытка рассылки"
         verbose_name_plural = "Попытки рассылок"
-        ordering = ['-timestamp']
+        ordering = ["-timestamp"]
 
     def __str__(self):
         return f"Попытка #{self.id} - {self.mailing} ({self.status})"
-
-
-
-

@@ -10,7 +10,6 @@ class User(AbstractUser):
         help_text="На данный e-mail будет отправлено письмо для подтверждения указанного e_mail",
     )
 
-
     token = models.CharField(
         max_length=100, verbose_name="Токен", null=True, blank=True
     )
@@ -22,7 +21,7 @@ class User(AbstractUser):
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"
         permissions = [
-            ('can_block_user', 'Может блокировать пользователей'),
+            ("can_block_user", "Может блокировать пользователей"),
         ]
 
     def __str__(self):

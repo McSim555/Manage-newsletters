@@ -25,8 +25,7 @@ class MailingAdmin(admin.ModelAdmin):
 
 @admin.register(MailingAttempt)
 class MailingAttemptAdmin(admin.ModelAdmin):
-    list_display = ('mailing', 'status', 'timestamp')
-    list_filter = ('status', 'mailing')
-    search_fields = ('server_response',)
-    readonly_fields = ('timestamp',)
-
+    list_display = ("mailing", "status", "timestamp")
+    list_filter = ("status", "mailing")
+    search_fields = ("server_response",)
+    readonly_fields = ("timestamp",)
