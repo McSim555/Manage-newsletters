@@ -1,0 +1,59 @@
+<div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom box-shadow">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light w-100">
+        <a class="navbar-brand">Сервис рассылки сообщений</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav w-100">
+                <!-- Основные пункты (видны всем) -->
+                <li class="nav-item active">
+                    <a class="nav-link text-danger" href="{% url 'newsletters:home' %}">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-success" href="{% url 'newsletters:recipient_list' %}">Получатели</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-success" href="{% url 'newsletters:message_list' %}">Сообщения</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-success" href="{% url 'newsletters:mailing_list' %}">Рассылки</a>
+                </li>
+
+                {# Ссылка на список пользователей — только для менеджеров #}
+                {% if perms.users.can_block_user %}
+                    <li class="nav-item">
+                        <a class="nav-link text-info" href="{% url 'users:user_list' %}">Пользователи</a>
+                    </li>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    {# Выйти — сразу после основных пунктов (без ms-auto) #}
+                    <li class="nav-item">
+                        <form action="{% url 'users:logout' %}" method="post" class="m-0 p-0 d-flex align-items-center">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link text-danger" style="border: none; background: none; padding: 0.5rem 1rem; margin: 0; cursor: pointer; vertical-align: middle;">
+                                Выйти
+                            </button>
+                        </form>
+                    </li>
+                    {# Моя статистика — прижимается к правому краю #}
+                    <li class="nav-item ms-auto">
+                        <a class="nav-link text-info" href="{% url 'newsletters:reporting' %}">Моя статистика</a>
+                    </li>
+                {% else %}
+                    {# Для неавторизованных пользователей #}
+                    <li class="nav-item ms-auto">
+                        <a class="nav-link text-danger" href="{% url 'users:login' %}">Войти</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'users:password_reset' %}">Забыли пароль?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="{% url 'users:register' %}">Регистрация</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+</div>

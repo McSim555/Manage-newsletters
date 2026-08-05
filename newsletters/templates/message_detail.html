@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Сообщение{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-bottom: 70px;">
+    <h1>Текст сообщения</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ message.subject }}</h5>
+
+            <div class="form-group">
+                <label for="comment" class="font-weight-bold">Текст:</label>
+                <div id="comment" class="form-control-static" style="white-space: pre-wrap; background-color: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    {{ message.text|default:"Текст отсутствует" }}
+                </div>
+            </div>
+
+            <a href="{% url 'newsletters:message_list' %}" class="btn btn-secondary mt-3">Назад</a>
+            <a href="{% url 'newsletters:message_update' message.pk %}" class="btn btn-warning mt-3">Изменить</a>
+            <a href="{% url 'newsletters:message_delete' message.pk %}" class="btn btn-danger mt-3">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

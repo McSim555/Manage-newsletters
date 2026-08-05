@@ -1,0 +1,56 @@
+[
+{
+  "model": "newsletters.message",
+  "pk": 1,
+  "fields": {
+    "subject": "Акция холодильники NoFrost",
+    "text": "Скидка 30% на холодильник",
+    "owner": 5
+  }
+},
+{
+  "model": "newsletters.message",
+  "pk": 2,
+  "fields": {
+    "subject": "Технология инверторного двигателя",
+    "text": "Дополнительная гарантия на холодильник с инверторным двигателем",
+    "owner": 5
+  }
+},
+{
+  "model": "newsletters.message",
+  "pk": 3,
+  "fields": {
+    "subject": "Телевизор",
+    "text": "Второй товар со скидкой 25%",
+    "owner": 5
+  }
+},
+{
+  "model": "newsletters.message",
+  "pk": 4,
+  "fields": {
+    "subject": "Покупка без проблем",
+    "text": "Дополнительная гарантия в подарок",
+    "owner": 5
+  }
+},
+{
+  "model": "newsletters.message",
+  "pk": 5,
+  "fields": {
+    "subject": "10 лет дополнительной гарантии",
+    "text": "10 лет дополнительной гарантии на компрессор при обслуживании в официальном сервисе",
+    "owner": 1
+  }
+},
+{
+  "model": "newsletters.message",
+  "pk": 6,
+  "fields": {
+    "subject": "Лето",
+    "text": "Летние скидки",
+    "owner": 1
+  }
+}
+]

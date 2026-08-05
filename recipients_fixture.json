@@ -1,0 +1,52 @@
+[
+{
+  "model": "newsletters.recipient",
+  "pk": 9,
+  "fields": {
+    "full_name": "Иванов Иван Иванович",
+    "e_mail": "test2@test.ru",
+    "comment": "Владелец холодильника",
+    "owner": 1
+  }
+},
+{
+  "model": "newsletters.recipient",
+  "pk": 10,
+  "fields": {
+    "full_name": "Test Test Test",
+    "e_mail": "test2@test.ru",
+    "comment": "Частый участник акций",
+    "owner": 4
+  }
+},
+{
+  "model": "newsletters.recipient",
+  "pk": 11,
+  "fields": {
+    "full_name": "Сидоров Сидор Сидорович",
+    "e_mail": "test2@test.ru",
+    "comment": "VIP",
+    "owner": 4
+  }
+},
+{
+  "model": "newsletters.recipient",
+  "pk": 12,
+  "fields": {
+    "full_name": "Петров Петр Петрович",
+    "e_mail": "test3@test.ru",
+    "comment": "Активный покупатель",
+    "owner": 5
+  }
+},
+{
+  "model": "newsletters.recipient",
+  "pk": 13,
+  "fields": {
+    "full_name": "Test2",
+    "e_mail": "mcsim99999@mail.ru",
+    "comment": "Фанатик техники",
+    "owner": 3
+  }
+}
+]
